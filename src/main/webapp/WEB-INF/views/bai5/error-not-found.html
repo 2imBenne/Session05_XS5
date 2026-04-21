@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head(${pageTitle})}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART-ORDER | Error</title>
+    <link rel="stylesheet" href="../../../assets/css/bai5-smart-order.css">
+</head>
+<body>
+<header th:replace="~{layout/fragments :: header('/bai5/quick-order')}" class="topbar">
+    <div class="brand">SMART-ORDER</div>
+</header>
+
+<main class="page detail-page">
+    <section class="panel error-panel">
+        <p class="badge danger">404</p>
+        <h1 th:text="${errorTitle}">Dish not found</h1>
+        <p th:text="${errorMessage}">Khong tim thay mon an.</p>
+        <a class="btn-primary" th:href="@{${backUrl}}" href="/bai5/quick-order">Quay lai trang dat mon</a>
+    </section>
+</main>
+
+<footer th:replace="~{layout/fragments :: footer}" class="footer">
+    <p>Session05 - Bai 5</p>
+</footer>
+</body>
+</html>

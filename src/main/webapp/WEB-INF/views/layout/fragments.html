@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">SMART-ORDER</title>
+    <link rel="stylesheet" th:href="@{/assets/css/bai5-smart-order.css}" href="../../../assets/css/bai5-smart-order.css">
+</head>
+<body>
+<header th:fragment="header(activePath)" class="topbar">
+    <div class="brand">SMART-ORDER</div>
+    <nav class="nav-links">
+        <a th:href="@{/bai5/quick-order}" href="/bai5/quick-order"
+           th:classappend="${activePath == '/bai5/quick-order'} ? 'active' : ''">Dat mon nhanh</a>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <p>Session05 - Bai 5 | Natural Templating + Clean MVC</p>
+</footer>
+</body>
+</html>

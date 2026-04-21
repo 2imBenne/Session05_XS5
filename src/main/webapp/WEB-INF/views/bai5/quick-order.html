@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head(${pageTitle})}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART-ORDER | Dat mon nhanh</title>
+    <link rel="stylesheet" href="../../../assets/css/bai5-smart-order.css">
+</head>
+<body>
+<header th:replace="~{layout/fragments :: header('/bai5/quick-order')}" class="topbar">
+    <div class="brand">SMART-ORDER</div>
+</header>
+
+<main class="page">
+    <section class="hero">
+        <p class="badge">Bai 5 - Sang tao</p>
+        <h1>Dat mon nhanh trong 10 giay</h1>
+        <p>Chon mon, xem tong tien da tinh thue phi tu dong, view chi render du lieu.</p>
+    </section>
+
+    <div class="content-grid">
+        <section class="panel">
+            <h2>Menu hom nay</h2>
+            <form method="get" th:action="@{/bai5/quick-order}" action="/bai5/quick-order">
+                <div class="dish-grid">
+                    <article class="dish-card" th:each="dish : ${menu}">
+                        <label class="dish-select">
+                            <input type="checkbox" name="selected" value="1"
+                                   th:value="${dish.id}"
+                                   th:checked="${selectedDishIds.contains(dish.id)}">
+                            <span>Chon mon</span>
+                        </label>
+                        <h3 th:text="${dish.name}">Pho Bo Signature</h3>
+                        <p class="desc" th:text="${dish.description}">Nuoc dung trong, thit bo mem, banh pho tuoi</p>
+                        <div class="meta">
+                            <span th:text="${dish.category}">Mon nuoc</span>
+                            <span th:text="${dish.spicyLevel}">Mild</span>
+                            <span><span th:text="${dish.prepMinutes}">8</span> min</span>
+                        </div>
+                        <div class="dish-footer">
+                            <strong th:text="${dish.unitPriceText}">85000 VND</strong>
+                            <a th:href="@{'/bai5/dishes/' + ${dish.id}}" href="/bai5/dishes/1">Chi tiet</a>
+                        </div>
+                    </article>
+                </div>
+                <button type="submit" class="btn-primary">Cap nhat gio hang</button>
+            </form>
+        </section>
+
+        <aside class="panel summary">
+            <h2>Tom tat don</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Mon</th>
+                    <th>SL</th>
+                    <th>Tien</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${preview.lines}">
+                    <td th:text="${line.dish.name}">Pho Bo Signature</td>
+                    <td th:text="${line.quantity}">1</td>
+                    <td th:text="${line.lineTotalText}">85.000 VND</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <dl class="total-box">
+                <div>
+                    <dt>Subtotal</dt>
+                    <dd th:text="${preview.subtotalText}">202.000 VND</dd>
+                </div>
+                <div>
+                    <dt>Tax (8%)</dt>
+                    <dd th:text="${preview.taxText}">16.000 VND</dd>
+                </div>
+                <div>
+                    <dt>Service fee (5%)</dt>
+                    <dd th:text="${preview.serviceFeeText}">10.000 VND</dd>
+                </div>
+                <div class="grand-total">
+                    <dt>Total</dt>
+                    <dd th:text="${preview.totalText}">228.000 VND</dd>
+                </div>
+            </dl>
+        </aside>
+    </div>
+</main>
+
+<footer th:replace="~{layout/fragments :: footer}" class="footer">
+    <p>Session05 - Bai 5</p>
+</footer>
+</body>
+</html>

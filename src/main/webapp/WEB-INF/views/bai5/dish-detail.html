@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head(${pageTitle})}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART-ORDER | Chi tiet mon</title>
+    <link rel="stylesheet" href="../../../assets/css/bai5-smart-order.css">
+</head>
+<body>
+<header th:replace="~{layout/fragments :: header('/bai5/quick-order')}" class="topbar">
+    <div class="brand">SMART-ORDER</div>
+</header>
+
+<main class="page detail-page">
+    <section class="panel detail-panel">
+        <p class="badge">Dish detail</p>
+        <h1 th:text="${dish.name}">Pho Bo Signature</h1>
+        <p class="desc" th:text="${dish.description}">Nuoc dung trong, thit bo mem, banh pho tuoi</p>
+        <div class="meta detail-meta">
+            <span>Category: <strong th:text="${dish.category}">Mon nuoc</strong></span>
+            <span>Spicy: <strong th:text="${dish.spicyLevel}">Mild</strong></span>
+            <span>Prep: <strong th:text="${dish.prepMinutes}">8</strong> min</span>
+        </div>
+        <p class="price-line">
+            Gia: <strong th:text="${dish.unitPriceText}">85000 VND</strong>
+        </p>
+        <a class="btn-primary" th:href="@{/bai5/quick-order}" href="/bai5/quick-order">Quay lai dat mon nhanh</a>
+    </section>
+</main>
+
+<footer th:replace="~{layout/fragments :: footer}" class="footer">
+    <p>Session05 - Bai 5</p>
+</footer>
+</body>
+</html>
